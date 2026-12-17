@@ -19,7 +19,8 @@ public static class Combat
     {
         int damage = Damage(player.Attack, monster.Armor);
         monster.TakeDamage(damage);
-        player.AddGold(monster.Reward);
+        if (!monster.IsAlive)
+            player.AddGold(monster.Reward);
 
         if (!monster.IsAlive)
             return "Вы убили: " + monster.Name + ". Награда: " + monster.Reward + " зол.";
